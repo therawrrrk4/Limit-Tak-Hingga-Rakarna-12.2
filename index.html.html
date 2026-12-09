@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Menuju Tak Hingga – Game Belajar Limit</title>
+<meta name="claude:search" content="Game belajar matematika interaktif tentang limit tak hingga dan limit di tak hingga untuk siswa SMA. Berisi tujuan pembelajaran, materi dengan simulasi grafik, enam soal latihan berbentuk adu penalti dengan pemain sebagai kiper, serta refleksi pembelajaran. Bergaya game sepak bola malam hari dengan maskot burung Garuda berjersey Indonesia melawan maskot Argentina dan Portugal.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Condensed:ital,wght@1,700;1,800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#E6EEF9;--grid:#C2D3EA;--ink:#0B1B3A;--mut:#4A5F85;--card:#fff;--acc:#0873B5;--accink:#fff;--ok:#0E8F6B;--bad:#D6254A;--okbg:#D8F3EA;--badbg:#FCE0E6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#060C1E;--grid:#14234F;--ink:#EAF2FF;--mut:#8FA6CC;--card:#0E1938;--acc:#19C3FF;--accink:#04122B;--ok:#35E0A1;--bad:#FF5C7C;--okbg:#0B3A33;--badbg:#451426;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#060C1E;--grid:#14234F;--ink:#EAF2FF;--mut:#8FA6CC;--card:#0E1938;--acc:#19C3FF;--accink:#04122B;--ok:#35E0A1;--bad:#FF5C7C;--okbg:#0B3A33;--badbg:#451426;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--paper);background-image:radial-gradient(ellipse at 20% 0,rgba(25,195,255,.2),transparent 55%),repeating-linear-gradient(115deg,transparent 0 46px,var(--grid) 46px 48px);background-attachment:fixed;color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 56px}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-style:italic;line-height:1.05;margin:0 0 .5em}
+h1{font-size:clamp(2.4rem,8vw,3.8rem);font-weight:800}
+h2{font-size:1.9rem}h3{font-size:1.4rem}
+.sub{color:var(--mut);margin:0 0 16px}
+.card{background:linear-gradient(160deg,var(--card),var(--paper));border:1px solid var(--acc);border-radius:4px 22px 4px 22px;box-shadow:0 0 0 1px var(--grid),0 8px 28px rgba(0,0,0,.28);padding:20px;margin:16px 0}
+.hud{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.hud span,.step{border:2px solid var(--ink);background:var(--card);border-radius:6px;padding:4px 10px;font-weight:700;font-size:.95rem}
+.steps{display:flex;gap:8px;flex-wrap:wrap}
+.step{cursor:pointer;color:var(--ink);font-family:inherit}
+.step[aria-current="true"]{background:var(--acc);color:var(--accink)}
+.step:disabled{opacity:.45;cursor:not-allowed}
+button{font:inherit;color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{background:var(--acc);color:var(--accink);border:0;border-radius:4px 14px 4px 14px;padding:10px 20px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.btn:active{transform:translateY(2px)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.scr{display:none}.scr.on{display:block}
+.lim{font-weight:700;white-space:nowrap}
+.math{font-family:Georgia,"Times New Roman",serif;font-size:1.25rem;background:var(--paper);border-left:4px solid var(--acc);padding:8px 14px;margin:10px 0;overflow-x:auto}
+ul{padding-left:1.2em}li{margin:.3em 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.tab{border:2px solid var(--ink);background:var(--card);border-radius:6px;padding:6px 12px;font-weight:700}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+.opts{display:grid;gap:10px;margin:14px 0}
+.opt{text-align:left;background:var(--card);border:2px solid var(--ink);border-radius:6px;padding:10px 14px;font-size:1.05rem}
+.opt:hover:not(:disabled){background:var(--paper)}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.fb{border-left:5px solid var(--ink);padding:8px 14px;margin:12px 0}
+.fb.ok{border-color:var(--ok);background:var(--okbg)}.fb.bad{border-color:var(--bad);background:var(--badbg)}
+.bar{height:10px;border:2px solid var(--ink);border-radius:6px;background:var(--card);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+input[type=range]{width:100%;accent-color:var(--acc)}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--mut);font:12px "Atkinson Hyperlegible",sans-serif}
+.rate{display:flex;gap:6px;margin:6px 0 14px;flex-wrap:wrap}
+.rate button{border:2px solid var(--ink);background:var(--card);border-radius:6px;padding:6px 12px;font-weight:700}
+.rate button[aria-pressed="true"]{background:var(--acc);color:var(--accink)}
+textarea{width:100%;min-height:80px;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:6px;padding:8px;margin:4px 0 14px}
+label{font-weight:700;display:block}
+.key{display:inline-block;margin-right:4px;opacity:.35}.key.got{opacity:1}
+.pitch{border:2px solid var(--ink);border-radius:6px;overflow:hidden;background:#2E8B57}
+.mv{transition:transform .65s cubic-bezier(.2,.8,.3,1)}
+svg text.big{font:italic 800 60px "Barlow Condensed","Arial Narrow",sans-serif;stroke:#13213C;stroke-width:7px;paint-order:stroke;stroke-linejoin:round;transition:opacity .2s}
+.score{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.score>span{font-weight:700;border:2px solid var(--ink);background:var(--card);border-radius:6px;padding:2px 10px}
+.dots i{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid var(--ink);margin-right:4px;vertical-align:middle;background:var(--card)}
+.dots i.s{background:var(--ok)}.dots i.g{background:var(--bad)}
+.opts.zone{grid-template-columns:1fr 1fr}
+.hud span,.step,.tab,.opt,.rate button,textarea,.bar,.pitch,.score>span,.dots i{border:1px solid var(--acc)}
+.opt,.tab,.step,.rate button{border-radius:3px 12px 3px 12px}
+.opt.ok{border-color:var(--ok)}.opt.bad{border-color:var(--bad)}
+@keyframes fbin{from{opacity:0;visibility:hidden}to{opacity:1;visibility:visible}}
+#fb>*{animation:fbin .01s linear .85s backwards}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div id="mas" aria-hidden="true" style="max-width:380px"></div><h1>Menuju Tak Hingga</h1>
+<p class="sub">Game belajar limit tak hingga untuk kelas XII. Jadi kiper Garuda dan hadapi penendang Argentina dan Portugal.</p>
+<nav class="steps" id="steps" aria-label="Misi"></nav>
+<div class="hud" aria-live="polite"><span id="hKey"></span><span id="hScore"></span><span id="hLife"></span></div>
+
+<!-- MISI 1 -->
+<section class="scr on card" id="s0">
+<h2>Misi 1: Tujuan pembelajaran</h2>
+<p>Setelah menyelesaikan game ini, kamu mampu:</p>
+<ul>
+<li>membedakan <b>limit tak hingga</b> (nilai fungsi membesar tanpa batas) dan <b>limit di tak hingga</b> (x membesar tanpa batas);</li>
+<li>menentukan limit fungsi rasional saat x → ∞ dengan membagi pangkat tertinggi;</li>
+<li>menggunakan perbandingan derajat pembilang dan penyebut untuk menebak hasil limit;</li>
+<li>menentukan limit bentuk akar dengan mengalikan sekawan.</li>
+</ul>
+<p><b>Aturan main:</b> baca tiga kartu materi untuk mendapat tiga kunci, lalu pintu latihan terbuka. Latihannya adu penalti dan kamu adalah Garuda, sang kiper. Penendangnya bergantian maskot Argentina dan Portugal. Setiap soal adalah satu tendangan lawan, dan panah pada pilihan jawaban menunjukkan arah terjunmu. Jawaban benar membuat kamu menepis bola (+100 poin, bonus untuk tepisan beruntun). Jawaban salah membuat gawangmu kebobolan. Kebobolan 3 kali berarti kalah dan harus mengulang.</p>
+<button class="btn" onclick="go(1)">Mulai misi</button>
+</section>
+
+<!-- MISI 2 -->
+<section class="scr card" id="s1">
+<h2>Misi 2: Materi ajar</h2>
+<p class="sub">Buka setiap kartu untuk mengambil kuncinya.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div id="tabBody"></div>
+<p style="margin-top:16px"><button class="btn" id="toQuiz" onclick="go(2)" disabled>Buka pintu latihan</button></p>
+</section>
+
+<!-- MISI 3 -->
+<section class="scr card" id="s2">
+<h2>Misi 3: Latihan soal (adu penalti)</h2>
+<div class="bar" aria-hidden="true"><i id="prog"></i></div>
+<p class="sub" id="qno"></p>
+<div id="qbox"></div>
+</section>
+
+<!-- MISI 4 -->
+<section class="scr card" id="s3">
+<h2>Misi 4: Refleksi pembelajaran</h2>
+<p class="sub">Tidak ada jawaban benar atau salah. Jawab jujur supaya kamu tahu langkah belajar berikutnya.</p>
+<div id="rates"></div>
+<label for="t1">Satu hal yang sekarang saya pahami:</label>
+<textarea id="t1"></textarea>
+<label for="t2">Satu hal yang masih membingungkan:</label>
+<textarea id="t2"></textarea>
+<button class="btn" onclick="summary()">Buat ringkasan</button>
+<div id="sum"></div>
+</section>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+const L=(s,e)=>'<span class="lim">lim<sub>'+s+'</sub></span> '+e;
+let keys=new Set(),score=0,lives=3,qi=0,streak=0,cur=0,correct=0,res=[];
+const names=["1. Tujuan","2. Materi","3. Latihan","4. Refleksi"];
+
+/* ---------- navigasi ---------- */
+function hud(){
+  $("#hKey").innerHTML=[0,1,2].map(i=>'<span class="key'+(keys.has(i)?' got':'')+'">🔑</span>').join("");
+  $("#hScore").textContent="Poin: "+score;
+  $("#hLife").textContent="Kebobolan: "+(3-lives)+"/3";
+  $("#toQuiz").disabled=keys.size<3;
+  document.querySelectorAll(".step").forEach((b,i)=>{b.setAttribute("aria-current",i===cur);b.disabled=(i===2&&keys.size<3)||(i===3&&!window.finished)});
+}
+function go(n){
+  cur=n;document.querySelectorAll(".scr").forEach((s,i)=>s.classList.toggle("on",i===n));
+  if(n===2&&!$("#qbox").innerHTML)ask();
+  hud();window.scrollTo({top:0});
+}
+$("#steps").innerHTML=names.map((n,i)=>'<button class="step" onclick="go('+i+')">'+n+'</button>').join("");
+
+/* ---------- materi ---------- */
+const cards=[
+ {t:"Dua arti tak hingga",h:`
+  <p>Kata “tak hingga” muncul di dua tempat yang berbeda.</p>
+  <h3>Limit tak hingga</h3>
+  <p>x mendekati angka tertentu, tetapi nilai f(x) membesar tanpa batas.</p>
+  <div class="math">${L("x→0⁺","1/x")} = ∞ &nbsp; dan &nbsp; ${L("x→0⁻","1/x")} = −∞</div>
+  <p>Garis x = 0 disebut asimtot tegak.</p>
+  <h3>Limit di tak hingga</h3>
+  <p>x membesar tanpa batas, dan f(x) mendekati sebuah bilangan L.</p>
+  <div class="math">${L("x→∞","1/x")} = 0</div>
+  <p>Garis y = L disebut asimtot datar.</p>`},
+ {t:"Limit di tak hingga",h:`
+  <p>Fakta kunci: untuk n &gt; 0, ${L("x→∞","1/xⁿ")} = 0. Semakin besar x, semakin kecil pecahannya.</p>
+  <p>Metode: bagi pembilang dan penyebut dengan pangkat tertinggi x di penyebut.</p>
+  <div class="math">${L("x→∞","(3x+2)/(x−1)")} = ${L("x→∞","(3+2/x)/(1−1/x)")} = 3/1 = 3</div>
+  <h3>Coba sendiri</h3>
+  <p>Geser x dan amati f(x) = (2x+1)/(x+1). Grafik memakai skala logaritmik agar x sampai 1.000 terlihat.</p>
+  <input type="range" id="sl" min="0" max="300" value="0" aria-label="Nilai x">
+  <svg viewBox="0 0 600 220" role="img" aria-label="Grafik f(x) mendekati 2 saat x membesar" id="gr"></svg>
+  <p id="ro" aria-live="polite"></p>`},
+ {t:"Aturan derajat dan akar",h:`
+  <p>Untuk pecahan polinom, bandingkan derajat pembilang (m) dan penyebut (n) saat x → ∞.</p>
+  <ul>
+   <li>m &lt; n: limit = 0</li>
+   <li>m = n: limit = koefisien pangkat tertinggi pembilang ÷ penyebut</li>
+   <li>m &gt; n: limit = ∞ atau −∞, sesuai tanda koefisiennya</li>
+  </ul>
+  <div class="math">${L("x→∞","(4x³−x)/(2x³+5)")} = 4/2 = 2</div>
+  <h3>Bentuk akar</h3>
+  <p>Kalikan dengan sekawan, lalu bagi pangkat tertinggi.</p>
+  <div class="math">${L("x→∞","(√(x²+6x) − x)")} = ${L("x→∞","6x/(√(x²+6x)+x)")} = 6/2 = 3</div>`}
+];
+let tab=-1;
+$("#tabs").innerHTML=cards.map((c,i)=>'<button class="tab" role="tab" onclick="openTab('+i+')">'+c.t+'</button>').join("");
+function openTab(i){
+  tab=i;keys.add(i);
+  document.querySelectorAll(".tab").forEach((b,j)=>b.setAttribute("aria-selected",j===i));
+  $("#tabBody").innerHTML=cards[i].h;
+  if(i===1)initSlider();
+  hud();
+}
+function initSlider(){
+  const X=t=>40+540*t/3,Y=f=>200-f/2.4*180,f=x=>(2*x+1)/(x+1);
+  let d="";for(let t=0;t<=3.001;t+=.05)d+=(t?"L":"M")+X(t).toFixed(1)+" "+Y(f(Math.pow(10,t))).toFixed(1);
+  $("#gr").innerHTML=
+   '<line x1="40" y1="200" x2="580" y2="200" stroke="currentColor" opacity=".4"/><line x1="40" y1="20" x2="40" y2="200" stroke="currentColor" opacity=".4"/>'+
+   '<line x1="40" y1="'+Y(2)+'" x2="580" y2="'+Y(2)+'" stroke="#C0304C" stroke-width="2" stroke-dasharray="6 5"/>'+
+   '<text x="46" y="'+(Y(2)-6)+'">asimtot datar y = 2</text>'+
+   '<text x="470" y="216">x (skala log)</text><text x="44" y="14">f(x)</text>'+
+   '<path d="'+d+'" fill="none" stroke="#1B7F70" stroke-width="3"/>'+
+   '<circle id="dot" r="7" fill="#F5A300" stroke="#13213C" stroke-width="2"/>';
+  const upd=()=>{
+    const t=$("#sl").value/100,x=Math.pow(10,t),y=f(x);
+    $("#dot").setAttribute("cx",X(t));$("#dot").setAttribute("cy",Y(y));
+    $("#ro").innerHTML="x = <b>"+(x<100?x.toFixed(1):Math.round(x))+"</b> → f(x) = <b>"+y.toFixed(4)+"</b> (selisih dari 2: "+(2-y).toFixed(4)+")";
+  };
+  $("#sl").oninput=upd;upd();
+}
+
+/* ---------- latihan ---------- */
+const Q=[
+ {q:L("x→∞","1/x²")+" = …",o:["0","1","∞","tidak ada"],a:0,e:"Pangkat x di penyebut positif, jadi 1/x² mengecil menuju 0."},
+ {q:L("x→∞","(3x+2)/(x−1)")+" = …",o:["1","2","3","∞"],a:2,e:"Derajat sama (1 dan 1). Hasilnya 3/1 = 3."},
+ {q:L("x→∞","(2x²+x)/(x³+1)")+" = …",o:["0","2","1","∞"],a:0,e:"Derajat pembilang 2 lebih kecil dari penyebut 3, jadi limitnya 0."},
+ {q:L("x→∞","(x²+1)/(x+3)")+" = …",o:["0","1","3","∞"],a:3,e:"Derajat pembilang 2 lebih besar dari penyebut 1, jadi nilainya membesar tanpa batas: ∞."},
+ {q:L("x→0⁺","1/x")+" = …",o:["0","1","∞","−∞"],a:2,e:"Saat x positif mendekati 0, 1/x bernilai positif dan sangat besar: ∞. Ini limit tak hingga."},
+ {q:"Tantangan akhir:<br>"+L("x→∞","(√(x²+4x) − x)")+" = …",o:["0","2","4","∞"],a:1,e:"Kalikan sekawan: 4x/(√(x²+4x)+x). Bagi x: 4/(1+1) = 2."}
+];
+function ask(){
+  const q=Q[qi];
+  $("#qno").textContent="Tendangan "+(qi+1)+" dari "+Q.length;
+  $("#prog").style.width=(qi/Q.length*100)+"%";
+  $("#qbox").innerHTML=scene()+'<div class="math" style="font-size:1.4rem">'+q.q+'</div><div class="opts zone">'+
+    q.o.map((o,i)=>'<button class="opt" onclick="pick('+i+')">'+"↖↗↙↘"[i]+" "+"ABCD"[i]+". "+o+'</button>').join("")+'</div><div id="fb"></div>';
+}
+function pick(i){
+  const q=Q[qi],ok=i===q.a;res.push(ok);shoot(i,ok);
+  document.querySelectorAll(".opt").forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add("ok");else if(j===i)b.classList.add("bad")});
+  let msg;
+  if(ok){streak++;correct++;const b=(streak-1)*20;score+=100+b;msg="Ditepis! +"+(100+b)+" poin"+(b?" (bonus beruntun "+b+")":"")+". "}
+  else{streak=0;lives--;msg="Gol! Kamu kebobolan. "}
+  let next;
+  if(lives<=0)next='<button class="btn" onclick="retry()">Kebobolan 3 kali, ulangi adu penalti</button>';
+  else if(qi===Q.length-1)next='<button class="btn" onclick="finish()">Lihat hasil</button>';
+  else next='<button class="btn" onclick="qi++;ask()">Tendangan berikutnya</button>';
+  $("#fb").innerHTML='<div class="fb '+(ok?"ok":"bad")+'"><b>'+msg+'</b>'+q.e+'</div>'+next;
+  hud();
+}
+const Z=[[200,78],[400,78],[200,142],[400,142]];
+const J=(a,b)=>`<rect x='-10' y='-22' width='20' height='28' rx='6' fill='${a}'/>${b}`;
+const legs=`<rect x='-9' y='6' width='7' height='18' fill='#13213C'/><rect x='2' y='6' width='7' height='18' fill='#13213C'/>`;
+const eye=`<circle cx='3' cy='-32' r='2' fill='#fff'/>`;
+function garuda(){return `<rect x='-12' y='10' width='9' height='26' fill='#fff'/><rect x='3' y='10' width='9' height='26' fill='#fff'/><path d='M-36 -24q18-10 36-2q18-8 36 2q-10 8-36 6q-26 2-36-6z' fill='#7B4A12'/><circle cx='-37' cy='-23' r='6' fill='#E8B330'/><circle cx='37' cy='-23' r='6' fill='#E8B330'/><rect x='-15' y='-28' width='30' height='42' rx='9' fill='#D81F26'/><rect x='-15' y='-28' width='30' height='7' rx='3' fill='#fff'/><text x='0' y='6' text-anchor='middle' style='fill:#fff;font:700 20px Arial,sans-serif'>1</text><circle cy='-39' r='12' fill='#E8B330'/><path d='M-6 -50l3 -7 3 6 3 -6 3 7z' fill='#fff'/><path d='M5 -40l13 4 -13 5z' fill='#F28C1E'/><circle cx='3' cy='-42' r='2.5' fill='#fff'/><circle cx='3.5' cy='-42' r='1.2' fill='#000'/>`}
+function hornero(){return legs+J('#75C7F0',`<rect x='-6' y='-22' width='4' height='28' fill='#fff'/><rect x='2' y='-22' width='4' height='28' fill='#fff'/>`)+`<circle cy='-30' r='10' fill='#B5651D'/><path d='M8 -31l10 2 -10 4z' fill='#E7A93C'/>`+eye}
+function galo(){return legs+J('#C8102E',`<rect x='-10' y='-22' width='6' height='28' rx='3' fill='#0B6B3A'/>`)+`<circle cy='-30' r='10' fill='#1D1D1D'/><path d='M-5 -39q1 -9 5 -3 3 -7 5 0 3 -5 4 3z' fill='#E22'/><path d='M8 -31l9 2 -9 4z' fill='#F2C230'/><path d='M5 -24q2 6 5 1z' fill='#E22'/>`+eye}
+function striker(){return qi%2?galo():hornero()}
+$('#mas').innerHTML=`<svg viewBox='0 0 360 112' role='presentation'><g transform='translate(60 62)'>${garuda()}</g><g transform='translate(180 62)'>${hornero()}</g><g transform='translate(300 62)'>${galo()}</g><text x='60' y='108' text-anchor='middle'>Indonesia</text><text x='180' y='108' text-anchor='middle'>Argentina</text><text x='300' y='108' text-anchor='middle'>Portugal</text></svg>`;
+function dots(){return Q.map((_,i)=>'<i class="'+(res[i]===undefined?'':res[i]?'s':'g')+'"></i>').join("")}
+function board(){return '<span>🆚 '+(qi%2?'Portugal':'Argentina')+'</span><span>🧤 Tepisan: '+res.filter(x=>x).length+'</span><span>⚽ Gol lawan: '+res.filter(x=>!x).length+'</span><span class="dots" role="img" aria-label="Hasil tendangan">'+dots()+'</span>'}
+function scene(){return `<div class="score" id="board" aria-live="polite">${board()}</div><div class="pitch"><svg viewBox="0 0 600 270" role="img" aria-label="Gawang adu penalti dengan kiper dan bola di titik penalti">
+<defs><pattern id="net" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 0L14 14M14 0L0 14" stroke="#fff" stroke-opacity=".3"/></pattern><pattern id="crowd" width="12" height="10" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2" fill="#19C3FF" opacity=".35"/><circle cx="9" cy="8" r="2" fill="#fff" opacity=".25"/></pattern></defs>
+<rect width="600" height="270" fill="#1E7A47"/><rect y="180" width="600" height="45" fill="#258A52"/><rect width="600" height="172" fill="#0A1330"/><rect width="600" height="172" fill="url(#crowd)"/>
+<rect x="120" y="40" width="360" height="130" fill="url(#net)" stroke="#fff" stroke-width="6"/>
+<line x1="0" y1="172" x2="600" y2="172" stroke="#fff" stroke-opacity=".7" stroke-width="3"/><circle cx="300" cy="235" r="3" fill="#fff"/>
+<g class="mv" id="kp" style="transform:translate(300px,150px)">${garuda()}</g>
+<g transform="translate(250 238)">${striker()}</g>
+<g class="mv" id="bl" style="transform:translate(300px,235px)"><circle r="11" fill="#fff" stroke="#13213C" stroke-width="2"/><path d="M0 -5l5 4-2 6h-6l-2-6z" fill="#13213C"/></g>
+<text id="rs" class="big" x="300" y="118" text-anchor="middle" opacity="0"></text></svg></div>`}
+function shoot(i,ok){
+  const [zx,zy]=Z[i],t=ok?i:(i+1+Math.floor(Math.random()*3))%4,[bx,by]=Z[t],left=zx<300;
+  $("#kp").style.transform="translate("+(left?zx+15:zx-15)+"px,"+(zy<100?108:140)+"px) rotate("+(left?-50:50)+"deg)";
+  $("#bl").style.transform="translate("+bx+"px,"+by+"px) scale(.7)";
+  setTimeout(()=>{
+    const r=$("#rs");if(!r)return;
+    r.textContent=ok?"TEPIS!":"GOL!";r.style.fill=ok?"#7CFFB2":"#FF8FA3";r.setAttribute("opacity",1);
+    $("#board").innerHTML=board();
+    if(ok)$("#bl").style.transform="translate("+(bx<300?bx-90:bx+90)+"px,208px) scale(.6)";
+  },680);
+}
+function retry(){lives=3;score=0;qi=0;streak=0;correct=0;res=[];ask();hud()}
+function finish(){
+  window.finished=true;
+  const r=correct===Q.length?"Kiper Tak Terkalahkan":correct>=4?"Kiper Andalan":"Kiper Cadangan";
+  $("#prog").style.width="100%";$("#qno").textContent="Selesai";
+  $("#qbox").innerHTML='<h3>Lencana: '+r+'</h3><p>Kamu menepis '+correct+' dari '+Q.length+' tendangan, total <b>'+score+'</b> poin.</p>'+
+   (correct<Q.length?'<p>Tips: buka lagi kartu materi, lalu ulangi latihan untuk memperbaiki skor.</p>':'')+
+   '<button class="btn" onclick="go(3)">Lanjut ke refleksi</button> <button class="btn" onclick="retry()" style="background:var(--card);color:var(--ink)">Main lagi</button>';
+  hud();
+}
+
+/* ---------- refleksi ---------- */
+const R=["Saya bisa membedakan limit tak hingga dan limit di tak hingga.","Saya bisa menyelesaikan limit fungsi rasional saat x → ∞.","Saya bisa menggunakan sekawan untuk limit bentuk akar."];
+const rv=[0,0,0];
+$("#rates").innerHTML=R.map((r,i)=>'<label id="rl'+i+'">'+r+'</label><div class="rate" role="group" aria-labelledby="rl'+i+'">'+
+  [1,2,3,4].map(n=>'<button aria-pressed="false" onclick="rate('+i+','+n+',this)">'+n+'</button>').join("")+
+  '<span class="sub" style="margin:0 0 0 6px;align-self:center">1 = belum paham, 4 = sangat paham</span></div>').join("");
+function rate(i,n,b){rv[i]=n;b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))}
+function summary(){
+  const e=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+  const avg=rv.every(v=>v)?(rv.reduce((a,b)=>a+b)/3).toFixed(1):"belum diisi";
+  const txt="Ringkasan refleksi limit tak hingga\nSkor game: "+score+" poin, benar "+correct+"/"+Q.length+"\nRata-rata pemahaman (1-4): "+avg+"\nYang sudah dipahami: "+($("#t1").value||"-")+"\nYang masih membingungkan: "+($("#t2").value||"-");
+  $("#sum").innerHTML='<div class="fb" style="margin-top:20px"><b>Ringkasanmu</b><p style="white-space:pre-line">'+e(txt)+'</p><button class="btn" id="cp">Salin ringkasan</button></div>';
+  $("#cp").onclick=()=>{try{navigator.clipboard.writeText(txt).then(()=>$("#cp").textContent="Tersalin")}catch(x){$("#cp").textContent="Salin manual dari teks di atas"}};
+}
+hud();
+</script>
+</body>
+</html>
